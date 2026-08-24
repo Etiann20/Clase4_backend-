@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de productos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f7fa;
+            color: #263238;
+            line-height: 1.6;
+        }
+
+        .catalogo {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .catalogo h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #37474f;
+            margin-bottom: 40px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .producto {
+            background-color: #ffffff;
+            border: 1px solid #e3e8ed;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(38, 50, 56, 0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .producto:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(38, 50, 56, 0.10);
+        }
+
+        .producto h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #455a64;
+            margin-bottom: 12px;
+        }
+
+        .producto p {
+            font-size: 0.95rem;
+            color: #69777d;
+            margin-bottom: 20px;
+        }
+
+        .precio {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2e7d6f;
+            margin-bottom: 20px;
+        }
+
+        .boton {
+            display: inline-block;
+            width: 100%;
+            padding: 11px 18px;
+            text-align: center;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #6fa99d;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .boton:hover {
+            background-color: #de8aff;
+        }
+
+        /* Adaptación para tablets */
+        @media (max-width: 800px) {
+            .productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Adaptación para móviles */
+        @media (max-width: 550px) {
+            .catalogo {
+                padding: 40px 16px;
+            }
+
+            .catalogo h1 {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+
+            .producto {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+        <h1>Catalogo de productos</h1>
+
+        <div class="catalog-container">
+
+            {% for producto in productos %}
+
+                <article class="producto">
+                    <h2>{{producto.nombre}}</h2>
+                    <p>Codigo: {{producto.id}}</p>
+                    <div class="precio">{{producto.precio}}</div>
+                    <a href="#" class="boton">Ver producto</a>
+                </article>
+                </div>
+            {% endfor %}
+
+        </section>
+    </main>
+
+</body>
+</html>
